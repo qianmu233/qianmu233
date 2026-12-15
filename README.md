@@ -2,7 +2,7 @@
 
 # Hi, I'm Qianmu 👋
 
-### AI Agent Engineer · LLM Application Developer · Backend Engineer
+### LLM Application Development · AI Agents · Backend Engineering
 
 **Building Intelligent Applications. Engineering Reliable Systems.**
 
@@ -84,7 +84,7 @@ My engineering interests cover three major areas:
 
 ### What I Build
 
-- **Intelligent Agents:** Dynamic task decomposition, parallel execution, tool orchestration, and automated research workflows.
+- **Intelligent Agents:** Dynamic task decomposition, parallel execution, tool orchestration, and business analysis workflows.
 - **Enterprise AI Applications:** RAG knowledge bases, MCP-based business integration, structured data querying, and collaborative AI assistants.
 - **Reliable Backend Systems:** Asynchronous task scheduling, message delivery guarantees, idempotency, concurrency control, and performance optimization.
 - **Multimodal AI Systems:** Document understanding, OCR-rich visual question answering, and parameter-efficient model adaptation.
@@ -93,69 +93,35 @@ My engineering interests cover three major areas:
 
 # 🚀 Featured Projects
 
-## 1. ResearchPilot — Multi-Agent Research & Analysis Platform
+## 1. ResearchPilot — Retail Business Analytics Agent with Feishu Integration
 
-**Python · FastAPI · LangGraph · Agent Skills · MCP · RAG · Docker**
+**Python · FastAPI · LangGraph · Agent Skills · RAG · MCP · Docker · SQLite · Feishu**
 
-<a href="https://github.com/qianmu233/research-pilot/tree/release/retail-feishu-public-v2">
-  <img src="https://img.shields.io/badge/Repository-View%20Project-181717?style=for-the-badge&logo=github" />
-</a>
-<img src="https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white" />
-<img src="https://img.shields.io/badge/LangGraph-1C3C3C?style=flat-square" />
-<img src="https://img.shields.io/badge/MCP-6246EA?style=flat-square" />
-<img src="https://img.shields.io/badge/RAG-2563EB?style=flat-square" />
+[![Repository](https://img.shields.io/badge/Repository-View%20Project-181717?style=for-the-badge&logo=github)](https://github.com/qianmu233/research-pilot/tree/release/retail-feishu-public-v2)
 
-A multi-skill, multi-agent research and enterprise analysis platform integrating autonomous research, enterprise knowledge retrieval, business tool invocation, and sandboxed data analysis.
+An AI assistant for e-commerce operations, built on historical retail transaction data to support business metric queries, sales fluctuation analysis, customer segmentation, and business review reports delivered through Feishu (Lark).
 
 **Key Engineering Contributions**
 
-- Developed a **Supervisor-Worker multi-agent architecture** supporting dynamic task decomposition, parallel subgraphs, evidence assessment, report generation, and citation verification.
-- Implemented reusable Agent Skills with skill discovery, routing, progressive loading, and version-aware recovery. Integrated atomic shared model-call budgets and persistent subtask-level crash recovery.
-- Expanded the knowledge base to **533 public technical documents and 13,648 chunks**. On an independent retrieval benchmark, English BGE improved Recall@5 from **65.38% to 75.00%** and MRR@5 from **50.70% to 59.10%** over BM25.
-- Integrated a Python MCP Client with a Java ERP MCP Server backed by **1,033,036 historical retail transactions**. DeepSeek selected the correct tools in 29/30 evaluation tasks, with **35/35 executed MCP calls successful** and 213 business numeric fields matching independent SQL results.
-- Implemented Docker-based isolated data analysis using registered scripts and resource restrictions. Across 30 paired CSV/Excel tasks, improved numeric accuracy from **78.5% to 97.3%** while reducing total token consumption by **35.7%**, with an increase in end-to-end P95 latency from 0.91 s to 3.27 s.
-- Validated million-row batch processing across 52 data partitions using two parallel containers. Processed **1,033,036 rows in 66.50 s and 69.22 s** across two runs, with aggregate results matching independent SQL calculations.
-- Integrated a DeerFlow-based frontend and validated task recovery, MCP integration, sandbox execution, report export, and **157 automated regression tests**.
+- Standardized business metrics including sales revenue, order count, average order value, and repeat purchase rate. Mapped common natural-language questions to validated SQL queries and routed complex analysis to the Agent workflow.
+- Built a LangGraph Supervisor-Worker workflow using Send for parallel task dispatch and reusable Agent Skills for product- and region-level sales attribution, customer RFM analysis, and multidimensional business reviews.
+- Implemented hybrid retrieval with BGE, pgvector, BM25, and RRF, supporting citation verification and supplementary retrieval. Integrated read-only Java ERP tools for sales, product rankings, and order queries via MCP.
+- Implemented CSV/Excel validation, cleaning, read-only SQL queries, and chart generation. Used Docker sandboxes with file, network, and resource restrictions, plus data partitioning and parallel containers.
+- Implemented SQLite-backed long-term memory, cross-session retrieval, context management, query caching, unified local/cloud model interfaces, model-call budgets, and checkpoint-based task recovery.
+- Mapped Feishu identities to local business accounts and enforced RBAC for tool invocation, model access, and report delivery, with account-level isolation of tasks, reports, and memory.
+- Integrated the official Feishu SDK through a persistent connection, supporting event deduplication, asynchronous processing, human approval, idempotent report publishing, and Bitable registration.
 
-**Architecture Highlights**
+**Evaluation Results**
 
-`Supervisor-Worker` · `Parallel Subgraphs` · `Agent Skills` · `Progressive Disclosure` · `MCP Client/Server` · `Hybrid Retrieval` · `Docker Sandbox` · `SQLite Checkpointing`
-
----
-
-## 2. Enterprise Knowledge Base & ERP Q&A Platform
-
-**Java 17 · Spring Boot · Spring AI · RAG · MCP · MySQL · Redis · PgVector**
-
-<a href="https://github.com/qianmu233/enterprise-rag-erp-assistant">
-  <img src="https://img.shields.io/badge/Repository-View%20Project-181717?style=for-the-badge&logo=github" />
-</a>
-<img src="https://img.shields.io/badge/Java-ED8B00?style=flat-square&logo=openjdk&logoColor=white" />
-<img src="https://img.shields.io/badge/Spring%20AI-6DB33F?style=flat-square&logo=spring&logoColor=white" />
-<img src="https://img.shields.io/badge/MySQL-4479A1?style=flat-square&logo=mysql&logoColor=white" />
-<img src="https://img.shields.io/badge/Redis-DC382D?style=flat-square&logo=redis&logoColor=white" />
-
-An enterprise intelligent assistant combining document-based knowledge retrieval with structured ERP business queries and tool invocation.
-
-**Key Engineering Contributions**
-
-- Extended an existing Spring AI application to combine enterprise document retrieval with structured business queries, including sales, inventory, orders, and sales rankings.
-- Integrated **RAG and Function Calling** with role-based and data-level authorization. Improved SSE streaming through cross-chunk buffering and incremental sanitization while preserving business fields.
-- Implemented an MCP Server exposing four read-only business tools through Streamable HTTP, reusing existing Java services and business authorization logic.
-- Imported **1,033,036 historical retail transaction records** and optimized deep pagination using database indexes and cursor-based pagination, reducing P95 query latency from **53.35 ms to 8.55 ms** and scanned rows from 20,025 to 25.
-- Implemented Redis caching using the Cache Aside pattern, with post-commit cache invalidation and database fallback. Under 50 concurrent clients, sales-ranking query throughput increased by **57.1%**, while P95 latency decreased by 45.2%.
-- On an independent 350-question retrieval benchmark, improved Recall@5 from **55.14% to 73.93%** through hybrid retrieval and term-coverage reranking.
-- Integrated a RAGFlow-based frontend supporting document citations, business queries, role-based access control, and MCP tool demonstrations. Passed **434 automated regression tests**.
-
-**Architecture Highlights**
-
-`Spring AI` · `Hybrid RAG` · `Function Calling` · `MCP Server` · `Streamable HTTP` · `SSE` · `Redis Cache Aside` · `Cursor Pagination`
-
-*Based on [ly1836/spring-ai-rag-demo](https://github.com/ly1836/spring-ai-rag-demo), with additional business functionality, retrieval optimization, performance improvements, and integration work.*
+- On 1,033,036 historical retail transaction rows, all 45 business query cases and 40 sales fluctuation analysis results matched independent SQL calculations.
+- Across 12 business query tasks, standardized SQL improved accuracy from 83.33% to 100% and reduced P50 response time from 5.335 s to 32 ms compared with direct LLM-generated SQL.
+- Built a knowledge base of 533 documents and 13,648 chunks. On 104 retrieval samples, English BGE achieved 75.00% Recall@5 versus 65.38% for BM25.
+- Across 30 business analysis and authorization tasks, MCP tool selection accuracy reached 96.7%; 213 returned numeric fields matched SQL results.
+- Across 30 tabular analysis tasks, sandboxed script execution improved numeric accuracy from 78.5% to 97.3% and reduced token consumption by 35.7%.
 
 ---
 
-## 3. Asynchronous AI Task Processing Platform
+## 2. Asynchronous AI Task Processing Platform
 
 **Java 17 · Spring Boot · MySQL · RabbitMQ · Redis · Lua**
 
@@ -173,7 +139,7 @@ A reliable asynchronous processing platform for long-running LLM requests, decou
 - Built an asynchronous task processing platform for long-running LLM requests, decoupling task acceptance, background execution, and result retrieval.
 - Implemented idempotent submission, Transactional Outbox, RabbitMQ publisher confirms and returns, manual acknowledgements, CAS-based execution claims, execution-token validation, timeout protection, and Redis Lua rate limiting.
 - Instrumented task execution stages to identify an Outbox dispatch bottleneck. Optimized dispatch through **batch claiming, per-message publisher confirmation, and batched state updates**, while preserving concurrency control and retry mechanisms.
-- Conducted a controlled **50,000-task benchmark** using real MySQL, RabbitMQ, and Redis, two workers, and identical 20–50 ms HTTP Mock model delays:
+- Conducted a controlled **50,000-task benchmark** using real MySQL, RabbitMQ, and Redis, two workers, a submission rate of 65 tasks/s, and identical 20–50 ms HTTP Mock model delays:
 
   - Reduced end-to-end P95 latency from **189.80 s to 190.32 ms** by eliminating sustained dispatch backlog.
   - Increased task completion throughput from **51.26 to 64.99 tasks/s (+26.8%)**.
@@ -188,46 +154,30 @@ A reliable asynchronous processing platform for long-running LLM requests, decou
 
 ---
 
-## 4. Agent Tool Invocation Security Gateway
+## Additional Projects
 
-**Java 17 · Spring Security · MCP · LangGraph · RBAC**
+### Enterprise Knowledge Base & ERP Q&A Platform
 
-<a href="https://github.com/qianmu233/agent-security-gateway">
-  <img src="https://img.shields.io/badge/Repository-View%20Project-181717?style=for-the-badge&logo=github" />
-</a>
-<img src="https://img.shields.io/badge/Java-ED8B00?style=flat-square&logo=openjdk&logoColor=white" />
-<img src="https://img.shields.io/badge/Spring%20Security-6DB33F?style=flat-square&logo=springsecurity&logoColor=white" />
-<img src="https://img.shields.io/badge/MCP-6246EA?style=flat-square" />
+[View repository](https://github.com/qianmu233/enterprise-rag-erp-assistant) · Java 17 · Spring Boot · Spring AI · MySQL · Redis · pgvector · MCP
 
-A security gateway connecting Python-based AI Agents with Java enterprise services, enforcing authorization before tool execution.
+Extended an existing Spring AI application with enterprise document retrieval, structured ERP queries, read-only MCP tools, authorization, caching, and cursor-based pagination. Provides the Java ERP tool service used by ResearchPilot.
 
-**Key Engineering Contributions**
+Based on [ly1836/spring-ai-rag-demo](https://github.com/ly1836/spring-ai-rag-demo), with additional business functionality, retrieval optimization, performance improvements, and integration work.
 
-- Built an MCP security gateway integrating a Python LangGraph Agent with a Java backend, enforcing identity mapping, role-based access control, tenant isolation, resource authorization, and audit logging.
-- Implemented a one-time **Write Intent** mechanism with a 60-second expiration and synchronized authorization consumption to prevent concurrent replay within a single JVM.
-- Validated 24 MCP HTTP security scenarios, with **8/8 authorized requests accepted and 16/16 unauthorized requests rejected**.
-- Conducted additional concurrency tests covering 280 requests, including 220 rejected replay attempts.
+### Agent Tool Invocation Security Gateway
 
-**Architecture Highlights**
+[View repository](https://github.com/qianmu233/agent-security-gateway) · Java 17 · Spring Security · MCP · LangGraph
 
-`MCP` · `Spring Security` · `RBAC` · `Tenant Isolation` · `Write Intent` · `Replay Protection` · `Audit Logging`
+A separate security engineering project exploring identity mapping, RBAC, tenant isolation, resource authorization, audit logging, and single-JVM replay protection through one-time write intents.
 
 ---
 
-# 📊 Selected Engineering Results
+# 🔬 Research & Publications
 
-| Project | Metric | Baseline | Optimized |
-|:---|:---|---:|---:|
-| ResearchPilot | Retrieval Recall@5 | 65.38% | **75.00%** |
-| ResearchPilot | Tabular Numeric Accuracy | 78.5% | **97.3%** |
-| ResearchPilot | Tabular Analysis Token Consumption | Baseline | **−35.7%** |
-| Enterprise ERP | Deep Pagination P95 | 53.35 ms | **8.55 ms** |
-| Enterprise ERP | Sales-Ranking Query Throughput | Baseline | **+57.1%** |
-| Async AI Platform | End-to-End P95 | 189.80 s | **190.32 ms** |
-| Async AI Platform | Task Completion Throughput | 51.26/s | **64.99/s** |
-| Async AI Platform | Outbox Sampled Backlog Peak | 9,503 | **8** |
+- **GSP-LoRA: Grounding-Guided Structure-Preserving Low-Rank Adaptation for OCR-Rich VQA** — First author, ICASSP (under review).
+- **BAPO: Bridge-After Parameter-Efficient Optimization for OCR-Rich Visual Question Answering and Document Understanding** — First author, PRICAI (accepted).
 
-All results are based on project-specific benchmarks and controlled evaluation settings. Detailed configurations, measurement methods, and limitations are documented in the corresponding repositories.
+Research interests: OCR-rich visual question answering, multimodal document understanding, and parameter-efficient fine-tuning.
 
 ---
 
@@ -242,7 +192,7 @@ All results are based on project-specific benchmarks and controlled evaluation s
 ### LLM Application Development
 
 - LangChain · Spring AI · Function Calling · MCP · SSE
-- OpenAI-Compatible APIs · Model Integration · Structured Output
+- OpenAI-Compatible APIs · Model Integration · Structured Output · Ollama
 
 ### Agent Engineering
 
